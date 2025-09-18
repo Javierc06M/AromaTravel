@@ -1,0 +1,110 @@
+/* Custom CSS for better colors, responsiveness and optimized animations */
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --secondary: #14b8a6;
+      --accent: #5eead4;
+      --neutral-50: #f8fafc;
+      --neutral-100: #f1f5f9;
+      --neutral-200: #e2e8f0;
+      --neutral-700: #334155;
+      --neutral-800: #1e293b;
+      --neutral-900: #0f172a;
+    }
+
+    /* Optimized animations for all screen sizes */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease-out;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .fade-in-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: all 0.7s ease-out;
+    }
+    
+    .fade-in-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    
+    .fade-in-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: all 0.7s ease-out;
+    }
+    
+    .fade-in-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    
+    .scale-in {
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.6s ease-out;
+    }
+    
+    .scale-in.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Mobile-first responsive adjustments */
+    @media (max-width: 768px) {
+      .fade-in, .fade-in-left, .fade-in-right, .scale-in {
+        transform: translateY(20px);
+        transition: all 0.4s ease-out;
+      }
+      
+      .fade-in-left {
+        transform: translateX(-20px);
+      }
+      
+      .fade-in-right {
+        transform: translateX(20px);
+      }
+    }
+
+    /* Enhanced hover effects */
+    .product-card {
+      transition: all 0.3s ease;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(13, 148, 136, 0.15);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(13, 148, 136, 0.3);
+    }
+
+    /* WhatsApp floating button animation */
+    .whatsapp-btn {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }

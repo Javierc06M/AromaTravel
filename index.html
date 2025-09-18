@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AromaTravel - Almohadas de Viaje Aromáticas</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Alpine.js -->
+  <script src="https://unpkg.com/alpinejs" defer></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 text-gray-800" x-data="{ 
+  cart: [], 
+  openCart: false,
+  addToCart(product, price) {
+    const existingItem = this.cart.find(item => item.name === product);
+    if (existingItem) {
+      existingItem.quantity += 1;
+    } else {
+      this.cart.push({ name: product, price: price, quantity: 1 });
+    }
+  },
+  removeFromCart(index) {
+    this.cart.splice(index, 1);
+  },
+  updateQuantity(index, quantity) {
+    if (quantity <= 0) {
+      this.removeFromCart(index);
+    } else {
+      this.cart[index].quantity = quantity;
+    }
+  },
+  getTotal() {
+    return this.cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+  },
+  sendToWhatsApp() {
+    if (this.cart.length === 0) {
+      alert('Tu carrito está vacío');
+      return;
+    }
+    
+    let message = '¡Hola! Me interesa hacer el siguiente pedido de AromaTravel:\\n\\n';
+    
+    this.cart.forEach(item => {
+      message += `• ${item.name} - Cantidad: ${item.quantity} - Precio: S/ ${item.price.toFixed(2)} c/u\\n`;
+    });
+    
+    message += `\\n*Total: S/ ${this.getTotal().toFixed(2)}*\\n\\n`;
+    message += 'Por favor, confirma la disponibilidad y el proceso de envío. ¡Gracias!';
+    
+    const whatsappUrl = `https://wa.me/51916410461?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+    
+    // Limpiar carrito después del envío
+    this.cart = [];
+    this.openCart = false;
+  }
+}">
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-sm shadow-lg z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl sm:text-3xl font-bold" style="color: var(--primary);">
+        <i class="fas fa-leaf mr-2"></i>AromaTravel
+      </h1>
+      <nav class="hidden md:flex space-x-8 text-gray-700 font-medium">
+        <a href="#producto" class="hover:text-teal-600 transition-colors">Producto</a>
+        <a href="#tienda" class="hover:text-teal-600 transition-colors">Tienda</a>
+        <a href="#reseñas" class="hover:text-teal-600 transition-colors">Reseñas</a>
+        <a href="#faq" class="hover:text-teal-600 transition-colors">FAQ</a>
+        <a href="#contacto" class="hover:text-teal-600 transition-colors">Contacto</a>
+      </nav>
+      <button @click="openCart = true" class="relative p-2 hover:bg-gray-100 rounded-full transition-colors">
+        <i class="fas fa-shopping-cart text-xl" style="color: var(--primary);"></i>
+        <span x-show="cart.length > 0" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full px-2 py-1 min-w-[20px] text-center" x-text="cart.reduce((sum, item) => sum + item.quantity, 0)"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="min-h-screen flex flex-col justify-center items-center bg-gradient-to-br from-teal-50 via-emerald-50 to-cyan-50 text-center px-4 sm:px-6 pt-20">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl sm:text-5xl lg:text-6xl font-bold text-teal-800 mb-6 fade-in">
+        Descansa mejor, viaja con calma
+      </h2>
+      <p class="text-lg sm:text-xl text-gray-700 max-w-2xl mx-auto mb-8 fade-in">
+        Almohadas ergonómicas con aromaterapia natural y diseño sostenible, hechas para tu bienestar en cada viaje.
+      </p>
+      <a href="#tienda" class="inline-block px-8 py-4 btn-primary text-white rounded-full font-semibold text-lg fade-in">
+        <i class="fas fa-shopping-bag mr-2"></i>Comprar ahora
+      </a>
+    </div>
+  </section>
+
+  <!-- Producto -->
+  <section class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6" id="producto">
+    <h3 class="text-3xl sm:text-4xl font-bold text-center text-teal-800 mb-12 fade-in">
+      <i class="fas fa-star mr-3"></i>Nuestro Producto
+    </h3>
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div class="fade-in-right">
+        <img src="img/img4.webp" 
+             alt="Almohada aromática ergonómica" 
+             class="w-full rounded-2xl shadow-2xl">
+      </div>
+      <div class="fade-in-left">
+        <h4 class="text-2xl sm:text-3xl font-semibold mb-6 text-teal-800">Almohada de viaje aromática</h4>
+        <p class="text-gray-700 mb-8 text-lg leading-relaxed">
+          Combina diseño ergonómico, aromaterapia funcional y sostenibilidad en un solo producto. Ideal para viajes, oficina o momentos de relajación en casa.
+        </p>
+        <ul class="space-y-4 text-gray-700">
+          <li class="flex items-center">
+            <i class="fas fa-check-circle text-teal-600 mr-3"></i>
+            <span>Diseño ergonómico que alivia el cuello</span>
+          </li>
+          <li class="flex items-center">
+            <i class="fas fa-check-circle text-teal-600 mr-3"></i>
+            <span>Cápsulas de aromas naturales intercambiables</span>
+          </li>
+          <li class="flex items-center">
+            <i class="fas fa-check-circle text-teal-600 mr-3"></i>
+            <span>Materiales ecológicos y reciclados</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tienda -->
+  <section class="py-16 sm:py-20 bg-white" id="tienda">
+    <h3 class="text-3xl sm:text-4xl font-bold text-center text-teal-800 mb-12 fade-in">
+      <i class="fas fa-store mr-3"></i>Tienda
+    </h3>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto px-4 sm:px-6">
+
+        <!-- Producto 1 -->
+        <div class="product-card bg-white rounded-2xl shadow-xl p-6 text-center border border-gray-100">
+            <img src="img/img5.avif" 
+                alt="Almohada Aromática" 
+                class="w-full h-48 object-cover rounded-xl mb-4 cursor-pointer hover:opacity-90 transition"
+                @click="openModal('img/img5.avif')">
+            <h4 class="font-semibold text-xl mb-2 text-teal-800">Almohada Aromática</h4>
+            <p class="text-gray-600 mb-4">Ergonómica con compartimento aromático</p>
+            <p class="text-teal-600 font-bold text-2xl mb-4">S/ 120.00</p>
+            <button @click="addToCart('Almohada Aromática', 120)" 
+                    class="w-full px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-700">
+            <i class="fas fa-cart-plus mr-2"></i>Añadir al carrito
+            </button>
+        </div>
+
+        <!-- Producto 2 -->
+        <div class="product-card bg-white rounded-2xl shadow-xl p-6 text-center border border-gray-100">
+            <img src="img/img6.jpeg" 
+                alt="Cápsula Lavanda" 
+                class="w-full h-48 object-cover rounded-xl mb-4 cursor-pointer hover:opacity-90 transition"
+                @click="openModal('img/img6.jpeg')">
+            <h4 class="font-semibold text-xl mb-2 text-teal-800">Cápsula Lavanda</h4>
+            <p class="text-gray-600 mb-4">Aroma relajante y calmante</p>
+            <p class="text-teal-600 font-bold text-2xl mb-4">S/ 25.00</p>
+            <button @click="addToCart('Cápsula Lavanda', 25)" 
+                    class="w-full px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-700">
+            <i class="fas fa-cart-plus mr-2"></i>Añadir al carrito
+            </button>
+        </div>
+
+        <!-- Producto 3 -->
+        <div class="product-card bg-white rounded-2xl shadow-xl p-6 text-center border border-gray-100">
+            <img src="img/img7.jpg" 
+                alt="Cápsula Eucalipto" 
+                class="w-full h-48 object-cover rounded-xl mb-4 cursor-pointer hover:opacity-90 transition"
+                @click="openModal('img/img7.jpg')">
+            <h4 class="font-semibold text-xl mb-2 text-teal-800">Cápsula Eucalipto</h4>
+            <p class="text-gray-600 mb-4">Aroma refrescante y energizante</p>
+            <p class="text-teal-600 font-bold text-2xl mb-4">S/ 25.00</p>
+            <button @click="addToCart('Cápsula Eucalipto', 25)" 
+                    class="w-full px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-700">
+            <i class="fas fa-cart-plus mr-2"></i>Añadir al carrito
+            </button>
+        </div>
+
+        <!-- Modal Global -->
+        <div x-show="isOpen" 
+            x-transition 
+            class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
+            @click.self="closeModal()">
+            
+            <div class="relative max-w-5xl w-full flex justify-center">
+            <!-- Botón cerrar -->
+            <button @click="closeModal()"
+                    class="absolute top-4 right-4 text-white text-3xl hover:text-gray-300">
+                &times;
+            </button>
+
+            <!-- Imagen con zoom toggle -->
+            <img :src="currentImage" 
+                alt="Imagen ampliada"
+                class="rounded-lg shadow-2xl transition-transform duration-300 cursor-zoom-in"
+                :class="zoom ? 'scale-150 cursor-zoom-out' : 'scale-100 cursor-zoom-in'"
+                @click="toggleZoom()">
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <!-- Reseñas -->
+  <section class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 bg-gradient-to-r from-teal-50 to-emerald-50" id="reseñas">
+    <h3 class="text-3xl sm:text-4xl font-bold text-center text-teal-800 mb-12 fade-in">
+      <i class="fas fa-comments mr-3"></i>Reseñas de Clientes
+    </h3>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 text-center">
+      <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 scale-in">
+        <div class="text-yellow-400 text-2xl mb-4">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="text-gray-600 mb-4 italic">"La mejor almohada de viaje que he probado, me relajó en todo el vuelo."</p>
+        <p class="font-semibold text-teal-800">– Ana P.</p>
+      </div>
+      <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 scale-in">
+        <div class="text-yellow-400 text-2xl mb-4">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+        </div>
+        <p class="text-gray-600 mb-4 italic">"Me gusta cambiar los aromas según mi estado de ánimo, súper práctica."</p>
+        <p class="font-semibold text-teal-800">– Luis R.</p>
+      </div>
+      <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 scale-in">
+        <div class="text-yellow-400 text-2xl mb-4">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="text-gray-600 mb-4 italic">"Excelente producto, además me encanta que sea eco-friendly."</p>
+        <p class="font-semibold text-teal-800">– Carla M.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 sm:py-20 bg-white" id="faq">
+    <h3 class="text-3xl sm:text-4xl font-bold text-center text-teal-800 mb-12 fade-in">
+      <i class="fas fa-question-circle mr-3"></i>Preguntas Frecuentes
+    </h3>
+    <div class="max-w-3xl mx-auto space-y-6 px-4 sm:px-6">
+      <div class="bg-gray-50 p-6 rounded-xl shadow-lg border border-gray-100 fade-in">
+        <h4 class="font-semibold text-lg text-teal-800 mb-2">
+          <i class="fas fa-exchange-alt mr-2"></i>¿Cómo cambio las cápsulas de aroma?
+        </h4>
+        <p class="text-gray-600">Solo debes abrir el compartimento lateral y reemplazar la cápsula.</p>
+      </div>
+      <div class="bg-gray-50 p-6 rounded-xl shadow-lg border border-gray-100 fade-in">
+        <h4 class="font-semibold text-lg text-teal-800 mb-2">
+          <i class="fas fa-tint mr-2"></i>¿Se puede lavar la almohada?
+        </h4>
+        <p class="text-gray-600">Sí, la funda es removible y lavable en máquina.</p>
+      </div>
+      <div class="bg-gray-50 p-6 rounded-xl shadow-lg border border-gray-100 fade-in">
+        <h4 class="font-semibold text-lg text-teal-800 mb-2">
+          <i class="fas fa-shipping-fast mr-2"></i>¿Hacen envíos internacionales?
+        </h4>
+        <p class="text-gray-600">Actualmente enviamos dentro de Perú, pronto expandiremos a más países.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto + Newsletter -->
+  <section class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 bg-gradient-to-r from-teal-50 to-emerald-50" id="contacto">
+    <h3 class="text-3xl sm:text-4xl font-bold text-center text-teal-800 mb-12 fade-in">
+      <i class="fas fa-envelope mr-3"></i>Contáctanos
+    </h3>
+    <div class="grid lg:grid-cols-2 gap-10">
+      <!-- Formulario -->
+      <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 fade-in-left">
+        <form class="space-y-6">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
+            <input type="text" placeholder="Tu nombre completo" 
+                   class="w-full border border-gray-300 rounded-lg p-4 focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Correo</label>
+            <input type="email" placeholder="tu@email.com" 
+                   class="w-full border border-gray-300 rounded-lg p-4 focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
+            <textarea placeholder="Escribe tu mensaje aquí..." rows="4" 
+                      class="w-full border border-gray-300 rounded-lg p-4 focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all"></textarea>
+          </div>
+          <button type="submit" class="w-full btn-primary text-white py-4 rounded-lg font-semibold text-lg">
+            <i class="fas fa-paper-plane mr-2"></i>Enviar Mensaje
+          </button>
+        </form>
+      </div>
+      
+      <!-- Newsletter -->
+      <div class="bg-teal-100 p-8 rounded-2xl shadow-xl border border-teal-200 flex flex-col justify-center text-center fade-in-right">
+        <i class="fas fa-gift text-4xl text-teal-600 mb-4"></i>
+        <h4 class="text-2xl font-semibold mb-4 text-teal-800">Suscríbete y recibe descuentos</h4>
+        <p class="text-gray-700 mb-6">Únete a nuestra comunidad y recibe ofertas exclusivas</p>
+        <div class="space-y-4">
+          <input type="email" placeholder="tu@email.com" 
+                 class="w-full border border-gray-300 rounded-lg p-4 focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all">
+          <button class="w-full btn-primary text-white py-4 rounded-lg font-semibold text-lg">
+            <i class="fas fa-bell mr-2"></i>Suscribirme
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300 py-12 text-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="mb-6">
+        <h2 class="text-2xl font-bold text-white mb-2">
+          <i class="fas fa-leaf mr-2 text-teal-400"></i>AromaTravel
+        </h2>
+        <p class="text-gray-400">Descansa mejor, viaja con calma</p>
+      </div>
+      <div class="flex justify-center space-x-6 mb-6">
+        <a href="#" class="text-gray-400 hover:text-teal-400 transition-colors">
+          <i class="fab fa-facebook-f text-xl"></i>
+        </a>
+        <a href="#" class="text-gray-400 hover:text-teal-400 transition-colors">
+          <i class="fab fa-instagram text-xl"></i>
+        </a>
+        <a href="#" class="text-gray-400 hover:text-teal-400 transition-colors">
+          <i class="fab fa-twitter text-xl"></i>
+        </a>
+      </div>
+      <p class="text-sm">© 2025 AromaTravel. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Carrito Modal -->
+  <div x-show="openCart" class="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50 p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md max-h-[80vh] overflow-hidden">
+      <div class="p-6 border-b border-gray-200">
+        <h3 class="text-2xl font-bold text-teal-800 flex items-center">
+          <i class="fas fa-shopping-cart mr-3"></i>Tu Carrito
+        </h3>
+      </div>
+      
+      <div class="p-6 max-h-96 overflow-y-auto">
+        <template x-if="cart.length === 0">
+          <p class="text-gray-500 text-center py-8">Tu carrito está vacío</p>
+        </template>
+        
+        <template x-for="(item, index) in cart" :key="index">
+          <div class="flex justify-between items-center border-b border-gray-100 py-4">
+            <div class="flex-1">
+              <h4 class="font-semibold text-gray-800" x-text="item.name"></h4>
+              <p class="text-teal-600 font-medium">S/ <span x-text="item.price.toFixed(2)"></span></p>
+            </div>
+            <div class="flex items-center space-x-3">
+              <button @click="updateQuantity(index, item.quantity - 1)" 
+                      class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center hover:bg-gray-300 transition-colors">
+                <i class="fas fa-minus text-xs"></i>
+              </button>
+              <span class="font-semibold min-w-[20px] text-center" x-text="item.quantity"></span>
+              <button @click="updateQuantity(index, item.quantity + 1)" 
+                      class="w-8 h-8 rounded-full bg-teal-100 flex items-center justify-center hover:bg-teal-200 transition-colors">
+                <i class="fas fa-plus text-xs text-teal-600"></i>
+              </button>
+              <button @click="removeFromCart(index)" 
+                      class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center hover:bg-red-200 transition-colors ml-2">
+                <i class="fas fa-trash text-xs text-red-600"></i>
+              </button>
+            </div>
+          </div>
+        </template>
+      </div>
+      
+      <div class="p-6 border-t border-gray-200">
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-xl font-bold text-gray-800">Total:</span>
+          <span class="text-2xl font-bold text-teal-600">S/ <span x-text="getTotal().toFixed(2)"></span></span>
+        </div>
+        <div class="flex space-x-3">
+          <button @click="openCart = false" 
+                  class="flex-1 px-4 py-3 bg-gray-200 text-gray-800 rounded-lg font-semibold hover:bg-gray-300 transition-colors">
+            Cerrar
+          </button>
+          <button @click="sendToWhatsApp()" 
+                  class="flex-1 px-4 py-3 bg-green-500 text-white rounded-lg font-semibold hover:bg-green-600 transition-colors">
+            <i class="fab fa-whatsapp mr-2"></i>Pedir por WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón WhatsApp -->
+  <a href="https://wa.me/51999999999" target="_blank" 
+     class="whatsapp-btn fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 transition-all z-40">
+    <i class="fab fa-whatsapp text-2xl"></i>
+  </a>
+
+  <script src="main.js"></script>
+
+  <!-- Optimized animation script for mobile and desktop -->
+  <script>
+    // Optimized Intersection Observer for better mobile performance
+    const observerOptions = {
+      threshold: window.innerWidth < 768 ? 0.1 : 0.2, // Lower threshold for mobile
+      rootMargin: window.innerWidth < 768 ? '50px' : '100px' // Trigger earlier on mobile
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); // Stop observing once animated
+        }
+      });
+    }, observerOptions);
+
+    // Observe all animation elements
+    document.addEventListener('DOMContentLoaded', () => {
+      const animatedElements = document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right, .scale-in');
+      animatedElements.forEach(el => observer.observe(el));
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
